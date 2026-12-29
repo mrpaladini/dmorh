@@ -1,0 +1,9 @@
+{{ .Chart.Name }} instalado no namespace {{ .Release.Namespace }}.
+
+URL:            https://{{ .Values.ezua.virtualService.endpoint }}
+Testar o LLM:   https://{{ .Values.ezua.virtualService.endpoint }}/agente/status?testar=true
+{{- if not .Values.llm.baseUrl }}
+
+ATENCAO: llm.baseUrl esta vazio. O painel manual funciona, mas o assistente de IA so responde
+depois que llm.baseUrl e llm.apiKey forem preenchidos em Configure.
+{{- end }}

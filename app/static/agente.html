@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="g.pagina">Assistente de Férias (IA) — Demo</title>
+  <link rel="stylesheet" href="/static/style.css?v=1.4.0" />
+  <link rel="stylesheet" href="/static/agente.css?v=1.4.0" />
+</head>
+<body>
+  <header class="topbar">
+    <h1><span data-i18n="g.titulo"></span> <span class="badge" data-i18n="g.badge"></span></h1>
+    <p class="subtitle">
+      <span data-i18n="g.sub"></span>
+      <span data-i18n="g.modelo"></span> <code id="modelo-llm">...</code>.
+      <span data-i18n="hoje"></span> <span id="hoje"></span>
+    </p>
+    <nav class="nav-links">
+      <a href="/" data-i18n="nav.painel"></a>
+      <a href="/consulta" data-i18n="nav.consulta"></a>
+      <a href="/agente" class="ativo" data-i18n="nav.agente"></a>
+      <a href="/docs" data-i18n="nav.api"></a>
+    </nav>
+  </header>
+
+  <main class="chat-layout">
+    <div id="mensagens" class="mensagens"></div>
+    <div class="sugestoes" id="sugestoes"></div>
+
+    <form id="form-chat" class="form-chat">
+      <input id="entrada" type="text" data-i18n-placeholder="g.entrada" autocomplete="off" required />
+      <button type="submit" id="btn-enviar" data-i18n="g.enviar"></button>
+    </form>
+  </main>
+
+  <script src="/static/i18n.js?v=1.4.0"></script>
+  <script src="/static/agente.js?v=1.4.0"></script>
+</body>
+</html>

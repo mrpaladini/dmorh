@@ -1,0 +1,8 @@
+apiVersion: v2
+name: demo-rh
+description: Demo de RH (agendamento de ferias com assistente de IA) para HPE Private Cloud AI
+type: application
+# Suba a versao a cada mudanca no chart: o PCAI nao aceita registrar a mesma duas vezes.
+version: 0.5.0
+# Versao da imagem usada quando image.tag esta vazio.
+appVersion: "1.4.0"

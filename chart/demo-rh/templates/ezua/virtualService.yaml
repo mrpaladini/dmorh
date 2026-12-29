@@ -1,0 +1,22 @@
+# Sem AuthorizationPolicy: quem tiver a URL acessa a demo sem login.
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: {{ include "demo-rh.fullname" . }}
+  labels:
+    {{- include "demo-rh.labels" . | nindent 4 }}
+spec:
+  gateways:
+    - {{ .Values.ezua.virtualService.istioGateway }}
+  hosts:
+    - {{ .Values.ezua.virtualService.endpoint | required "\nezua.virtualService.endpoint e obrigatorio" }}
+  http:
+    - match:
+        - uri:
+            prefix: /
+      timeout: {{ .Values.ezua.virtualService.timeout }}
+      route:
+        - destination:
+            host: {{ include "demo-rh.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local
+            port:
+              number: {{ .Values.service.port }}

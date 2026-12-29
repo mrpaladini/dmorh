@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="c.pagina">Consulta de dados — Demo</title>
+  <link rel="stylesheet" href="/static/style.css?v=1.4.0" />
+  <link rel="stylesheet" href="/static/agente.css?v=1.4.0" />
+</head>
+<body>
+  <header class="topbar">
+    <h1><span data-i18n="nav.consulta"></span> <span class="badge">demo</span></h1>
+    <p class="subtitle" data-i18n="c.sub"></p>
+    <nav class="nav-links">
+      <a href="/" data-i18n="nav.painel"></a>
+      <a href="/consulta" class="ativo" data-i18n="nav.consulta"></a>
+      <a href="/agente" data-i18n="nav.agente"></a>
+      <a href="/docs" data-i18n="nav.api"></a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="sidebar">
+      <h2 data-i18n="funcionarios"></h2>
+      <input id="busca" type="search" data-i18n-placeholder="busca" autocomplete="off" />
+      <ul id="lista-funcionarios" class="lista-funcionarios"></ul>
+    </section>
+
+    <section class="conteudo">
+      <div class="guardrail-aviso">
+        <strong data-i18n="c.porque"></strong>
+        <span data-i18n="c.aviso"></span>
+        <div class="sugestoes" id="perguntas"></div>
+      </div>
+
+      <div id="vazio" class="estado-vazio"><p data-i18n="c.vazio"></p></div>
+      <div id="erro" class="mensagem erro" hidden></div>
+
+      <div id="painel" hidden>
+        <div class="painel-header">
+          <div>
+            <h2 id="f-nome"></h2>
+            <p id="f-sub" class="muted"></p>
+          </div>
+          <span id="f-status" class="pill"></span>
+        </div>
+        <div id="ficha"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/i18n.js?v=1.4.0"></script>
+  <script src="/static/consulta.js?v=1.4.0"></script>
+</body>
+</html>

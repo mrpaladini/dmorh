@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="p.pagina">Agendamento de Férias — Demo</title>
+  <link rel="stylesheet" href="/static/style.css?v=1.4.0" />
+  <link rel="stylesheet" href="/static/agente.css?v=1.4.0" />
+</head>
+<body>
+  <header class="topbar">
+    <h1><span data-i18n="p.titulo"></span> <span class="badge">demo</span></h1>
+    <p class="subtitle"><span data-i18n="p.sub"></span> <span data-i18n="hoje"></span> <span id="hoje"></span></p>
+    <nav class="nav-links">
+      <a href="/" class="ativo" data-i18n="nav.painel"></a>
+      <a href="/consulta" data-i18n="nav.consulta"></a>
+      <a href="/agente" data-i18n="nav.agente"></a>
+      <a href="/docs" data-i18n="nav.api"></a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="sidebar">
+      <h2 data-i18n="funcionarios"></h2>
+      <input id="busca" type="search" data-i18n-placeholder="busca" autocomplete="off" />
+      <div class="filtros">
+        <label><input type="checkbox" id="filtro-ativos" checked /> <span data-i18n="p.ativos"></span></label>
+      </div>
+      <ul id="lista-funcionarios" class="lista-funcionarios"></ul>
+    </section>
+
+    <section class="conteudo">
+      <div id="vazio" class="estado-vazio"><p data-i18n="p.vazio"></p></div>
+
+      <div id="painel" class="painel" hidden>
+        <div class="painel-header">
+          <div>
+            <h2 id="f-nome"></h2>
+            <p id="f-sub" class="muted"></p>
+          </div>
+          <span id="f-status" class="pill"></span>
+        </div>
+
+        <label class="seletor-ano">
+          <span data-i18n="ano"></span>
+          <select id="ano">
+            <option>2026</option>
+            <option>2027</option>
+            <option>2028</option>
+          </select>
+        </label>
+
+        <div class="cards">
+          <div class="card">
+            <span class="card-label" data-i18n="p.saldo"></span>
+            <span id="c-saldo" class="card-valor">—</span>
+            <span id="c-periodo" class="card-detalhe"></span>
+          </div>
+          <div class="card">
+            <span class="card-label" data-i18n="p.decimo"></span>
+            <span id="c-13" class="card-valor">—</span>
+            <span id="c-13-data" class="card-detalhe"></span>
+          </div>
+          <div class="card">
+            <span class="card-label" data-i18n="p.elegivel"></span>
+            <span id="c-elegivel" class="card-valor">—</span>
+            <span id="c-motivo" class="card-detalhe erro"></span>
+          </div>
+        </div>
+
+        <div id="msg" class="mensagem" hidden></div>
+
+        <form id="form-agendar" class="form-agendar">
+          <h3 data-i18n="p.agendar"></h3>
+          <div class="campos">
+            <label>
+              <span data-i18n="p.inicio"></span>
+              <input type="date" id="data-inicio" min="2026-01-01" max="2028-12-31" required />
+            </label>
+            <label>
+              <span data-i18n="p.fim"></span>
+              <input type="date" id="data-fim" min="2026-01-01" max="2028-12-31" required />
+            </label>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="incluir-13" />
+              <span data-i18n="p.incluir"></span>
+            </label>
+          </div>
+          <div class="acoes">
+            <button type="submit" id="btn-agendar" data-i18n="p.agendar"></button>
+            <button type="button" id="btn-adiantar-13"></button>
+          </div>
+        </form>
+
+        <h3 data-i18n="p.agendamentos"></h3>
+        <table class="tabela-agendamentos">
+          <thead>
+            <tr>
+              <th data-i18n="periodo"></th>
+              <th data-i18n="dias"></th>
+              <th data-i18n="p.decimo_junto"></th>
+              <th data-i18n="status"></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody-agendamentos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/i18n.js?v=1.4.0"></script>
+  <script src="/static/app.js?v=1.4.0"></script>
+</body>
+</html>

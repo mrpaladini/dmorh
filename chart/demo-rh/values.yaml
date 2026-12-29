@@ -1,0 +1,72 @@
+# ===== LLM: ajuste aqui, na importacao ou depois em "Configure" no PCAI =====
+llm:
+  # URL do endpoint fornecida pela HPE (API compativel com OpenAI), ex.: https://<endpoint>/v1
+  baseUrl: ""
+  # Token fornecido pela HPE. O chart guarda o valor em um Secret.
+  apiKey: ""
+  # Nome do modelo. Vazio = a aplicacao usa o primeiro que o endpoint listar em /v1/models.
+  model: ""
+  # "false" desliga e "true" liga o raciocinio (Qwen e similares). Vazio = nao envia o parametro.
+  thinking: ""
+  timeoutSeconds: 120
+  # Opcional: Secret ja existente com o token na chave LLM_API_KEY (ignora apiKey acima).
+  existingSecret: ""
+
+# Certificado do endpoint, se for assinado por uma CA privada.
+tls:
+  verify: true
+  caConfigMap: ""        # ConfigMap com o certificado raiz
+  caKey: ezaf-root-ca.crt
+
+image:
+  repository: docker.io/marciopaladini/demo-rh
+  tag: "1.4.0"
+  pullPolicy: IfNotPresent
+imagePullSecrets: []     # so para repositorio privado, ex.: [{name: dockerhub}]
+
+# Desligado: os agendamentos voltam ao estado inicial quando o pod reinicia.
+persistence:
+  enabled: false
+  size: 1Gi
+  storageClass: ""
+
+nameOverride: ""
+fullnameOverride: ""
+
+service:
+  port: 8000
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# ===== PCAI (Import Framework) =====
+ezua:
+  domainName: "${DOMAIN_NAME}"
+  # false: o VirtualService e criado por este chart (templates/ezua).
+  autoHelm: false
+  virtualService:
+    endpoint: "demo-rh.${DOMAIN_NAME}"
+    istioGateway: "istio-system/ezaf-gateway"
+    timeout: 300s
