@@ -1,3 +1,5 @@
+**Português** | [Español](../es/4-solucion-de-problemas.md) | [English](../en/4-troubleshooting.md)
+
 # 4. Solução de problemas
 
 ## No computador

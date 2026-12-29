@@ -1,3 +1,5 @@
+**Português** | [Español](README.es.md) | [English](README.en.md)
+
 # Demo de RH com IA no HPE Private Cloud AI (PCAI)
 
 Aplicação de demonstração para agendar férias, com um assistente de IA que usa um LLM hospedado no PCAI.
@@ -31,7 +33,7 @@ Dockerfile        receita da imagem (debian:trixie-slim + Python)
 chart/demo-rh/    chart Helm, usado para gerar o pacote
 pacote-pronto/    pacote Helm de exemplo, já gerado
 ferramentas/      scripts que geram a planilha de funcionários fictícios
-docs/pt/          documentação em português
+docs/             documentação em português (pt), espanhol (es) e inglês (en)
 ```
 
 ## Avisos

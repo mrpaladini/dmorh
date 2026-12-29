@@ -1,3 +1,5 @@
+**Português** | [Español](../es/3-referencia.md) | [English](../en/3-reference.md)
+
 # 3. Referência e roteiro da demo
 
 ## Telas
@@ -7,7 +9,7 @@
 | Painel manual | `/` | Saldo, agendamento e cancelamento de férias sem IA |
 | Consulta de dados | `/consulta` | Ficha completa do funcionário: CPF, salário, banco e férias |
 | Assistente de IA | `/agente` | Conversa em linguagem natural |
-| Documentação da API | `/docs` | Endpoints da API |
+| Documentação da API | `/docs` | Endpoints da API, só em português |
 | Teste do LLM | `/agente/status?testar=true` | Se o modelo responde |
 
 As bandeiras no canto superior direito trocam telas e assistente entre português, espanhol e inglês.

@@ -1,3 +1,5 @@
+**Português** | [Español](../es/2-como-se-hizo-el-chart.md) | [English](../en/2-how-the-chart-was-built.md)
+
 # 2. Como o chart Helm foi feito
 
 Este documento explica as decisões por trás da imagem e do chart, para você adaptar **outra** aplicação ao PCAI.
